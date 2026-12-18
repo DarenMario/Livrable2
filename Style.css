@@ -1,0 +1,243 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f1f1f1;
+}
+
+/* Conteneur principal */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Menu latéral */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    background-color: #222831;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 10px;
+}
+
+/* Liens et boutons */
+.sidebar a,
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    color: white;
+    text-decoration: none;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.sidebar a:hover,
+.sidebar button:hover {
+    background-color: #393e46;
+}
+
+/* Sous-menu */
+.submenu {
+    display: none;
+    padding-left: 12px;
+    margin-top: 5px;
+}
+
+.submenu.active {
+    display: block;
+}
+
+.submenu button {
+    font-size: 12px;
+    color: #d3d3d3;
+}
+
+/* Bouton réinitialisation */
+.sidebar-bottom {
+    margin-top: 35px;
+}
+
+/* Contenu principal */
+.content {
+    padding: 30px;
+    flex: 1;
+    min-width: 0;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #666;
+}
+
+/* Sections */
+.page,
+.panel,
+.visualisation {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.page h2,
+.panel h2,
+.visualisation h2 {
+    margin-bottom: 15px;
+}
+
+.page p {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+textarea,
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Boutons principaux */
+.primary-btn {
+    background-color: #00adb5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background-color: #008f96;
+}
+
+.primary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Zone de visualisation */
+.canvas-container {
+    width: 100%;
+    height: 480px;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.original-color {
+    color: #0077cc;
+}
+
+.transformed-color {
+    color: #e63946;
+}
+
+/* Matrices */
+#matrixDisplay,
+#compositionDisplay {
+    overflow-x: auto;
+    line-height: 2;
+}
+
+.matrix {
+    border-collapse: collapse;
+    display: inline-table;
+    margin: 10px;
+}
+
+.matrix td {
+    border: 1px solid #777;
+    padding: 8px 15px;
+    text-align: center;
+}
+
+/* Historique */
+#historyList {
+    padding-left: 20px;
+}
+
+#historyList li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+#pointMessage {
+    margin-top: 10px;
+}
+
+/* Responsive */
+@media screen and (max-width: 750px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .canvas-container {
+        height: 350px;
+    }
+}

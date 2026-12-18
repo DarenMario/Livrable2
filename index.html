@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css">
+    <title>Visualiseur de transformations matricielles en 2D</title>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENU LATERAL -->
+    <nav class="sidebar">
+
+        <h2>Menu</h2>
+
+        <ul>
+            <li>
+                <button class="nav-btn" data-page="polygon">
+                    Créer un polygone
+                </button>
+            </li>
+
+            <li>
+                <button id="btnTransformation">
+                    Transformations
+                    <span id="fleche">▼</span>
+                </button>
+
+                <ul id="menu_Transformation" class="submenu">
+                    <li><button data-transform="scaleX">Échelle horizontale</button></li>
+                    <li><button data-transform="scaleY">Échelle verticale</button></li>
+                    <li><button data-transform="translation">Translation</button></li>
+                    <li><button data-transform="symX">Symétrie par rapport à X</button></li>
+                    <li><button data-transform="symY">Symétrie par rapport à Y</button></li>
+                    <li><button data-transform="rotate90">Rotation de 90°</button></li>
+                    <li><button data-transform="rotate180">Rotation de 180°</button></li>
+                    <li><button data-transform="rotate270">Rotation de 270°</button></li>
+                    <li><button data-transform="homothety">Homothétie</button></li>
+                </ul>
+            </li>
+
+            <li>
+                <button class="nav-btn" data-page="composition">
+                    Composition
+                </button>
+            </li>
+
+            <li>
+                <button class="nav-btn" data-page="history">
+                    Historique des transformations
+                </button>
+            </li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <button id="resetBtn">↺ Réinitialiser</button>
+        </div>
+
+    </nav>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="content">
+
+        <header>
+            <h1>Visualiseur de transformations matricielles en 2D</h1>
+            <p>Manipulez des polygones grâce aux transformations matricielles.</p>
+        </header>
+
+
+        <!-- CREATION DU POLYGONE -->
+        <section id="polygon" class="page">
+
+            <h2>Créer un polygone</h2>
+
+            <p>Saisissez les coordonnées des sommets (minimum 3 points).</p>
+
+            <label for="pointsInput">Coordonnées des points (X, Y) :</label>
+
+            <textarea id="pointsInput" rows="5">2,2
+5,2
+4,5</textarea>
+
+            <button id="drawBtn" class="primary-btn">
+                Dessiner le polygone
+            </button>
+
+            <p id="pointMessage"></p>
+
+        </section>
+
+
+        <!-- PARAMETRES DES TRANSFORMATIONS -->
+        <section id="transformPanel" class="panel">
+
+            <h2 id="transformTitle">Sélectionnez une transformation</h2>
+
+            <div id="parameters"></div>
+
+            <button id="applyBtn" class="primary-btn" disabled>
+                Appliquer la transformation
+            </button>
+
+        </section>
+
+
+        <!-- VISUALISATION -->
+        <section class="visualisation">
+
+            <h2>Visualisation du plan cartésien</h2>
+
+            <div class="canvas-container">
+                <canvas id="canvas"></canvas>
+            </div>
+
+            <div class="legend">
+                <span class="original-color">■ Polygone original</span>
+                <span class="transformed-color">■ Polygone transformé</span>
+            </div>
+
+        </section>
+
+
+        <!-- MATRICE -->
+        <section class="panel">
+
+            <h2>Matrice de transformation résultante</h2>
+
+            <div id="matrixDisplay">
+                Aucune transformation appliquée.
+            </div>
+
+        </section>
+
+
+        <!-- COMPOSITION -->
+        <section id="composition" class="page panel">
+
+            <h2>Composition des transformations</h2>
+
+            <p>
+                Appliquez plusieurs transformations successivement.
+                Chaque nouvelle transformation sera composée avec les précédentes.
+            </p>
+
+            <div id="compositionDisplay">
+                Aucune transformation appliquée.
+            </div>
+
+        </section>
+
+
+        <!-- HISTORIQUE -->
+        <section id="history" class="page panel">
+
+            <h2>Historique des transformations</h2>
+
+            <ul id="historyList">
+                <li>Aucune transformation effectuée.</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="index.js"></script>
+
+</body>
+</html>
